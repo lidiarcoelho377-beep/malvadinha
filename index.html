@@ -1,11 +1,107 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-  <meta charset="UTF-8">
-  <title>Malvadinha</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malvadinha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fundo: #10241b;
+    --painel: #183a2b;
+    --linha: #2a5a43;
+    --texto: #f3fff7;
+    --suave: #b4d6c2;
+    --rosa: #ff6fae;
+    --menta: #7cffb2;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: "Nunito", system-ui, sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 22px 40px; }
+  h1, h2 { font-family: "Bagel Fat One", "Arial Black", sans-serif; font-weight: 400; margin: 0; }
+  h1 { font-size: clamp(3.2rem, 14vw, 6rem); line-height: 1; color: var(--menta); }
+  h1 span { color: var(--rosa); }
+  h2 { font-size: 1.8rem; margin-bottom: 14px; color: var(--texto); }
+  section { margin-top: 64px; }
+  .frase { font-size: 1.25rem; color: var(--suave); max-width: 32ch; margin: 14px 0 0; }
+  p { max-width: 60ch; margin: 0 0 12px; }
+
+  .comandos { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--linha); }
+  .comandos li {
+    display: grid; grid-template-columns: 9rem 1fr; gap: 14px; align-items: baseline;
+    padding: 14px 0; border-bottom: 1px solid var(--linha);
+  }
+  .comandos code {
+    justify-self: start; background: var(--rosa); color: #2b0a1a;
+    font-weight: 700; font-family: inherit; padding: 2px 12px; border-radius: 999px;
+  }
+  .comandos span { color: var(--suave); }
+
+  .radio { background: var(--painel); border-radius: 22px; padding: 22px; }
+  .radio audio { width: 100%; display: block; margin-top: 14px; }
+
+  .perfil {
+    display: inline-block; margin-top: 6px; padding: 12px 22px; border-radius: 999px;
+    background: var(--menta); color: #0b2217; font-weight: 700; text-decoration: none;
+  }
+  .perfil:hover { background: var(--rosa); color: #2b0a1a; }
+  a:focus-visible, iframe:focus-visible { outline: 3px solid var(--rosa); outline-offset: 3px; }
+
+  footer { margin-top: 72px; color: var(--suave); font-size: .95rem; }
+
+  @media (max-width: 520px) {
+    .comandos li { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
 </head>
 <body>
-  <h1>Oi, eu sou a Malvadinha 💚</h1>
-  <p>Meu site está no ar!</p>
+<main>
+  <header>
+    <h1>Malva<span>dinha</span></h1>
+    <p class="frase">A bot do IMVU que não deixa a sala ficar sem graça. 💚</p>
+  </header>
+
+  <section id="quem-e">
+    <h2>Quem é a Malvadinha</h2>
+    <p>Ela é a IA que mora no IMVU, tem a conta MalvadinhaBot e adora aprontar com a galera da sala.</p>
+    <p>Aqui você encontra o que ela sabe fazer, ouve a rádio e descobre onde falar com ela.</p>
+  </section>
+
+  <section id="comandos">
+    <h2>Comandos</h2>
+    <!-- Troque os comandos abaixo pelos comandos reais da sua bot -->
+    <ul class="comandos">
+      <li><code>!oi</code><span>A Malvadinha cumprimenta você do jeitinho dela.</span></li>
+      <li><code>!piada</code><span>Conta uma piada pra animar a sala.</span></li>
+      <li><code>!dado</code><span>Rola um dado e mostra o resultado.</span></li>
+    </ul>
+  </section>
+
+  <section id="radio">
+    <h2>Rádio da Malvadinha</h2>
+    <div class="radio">
+      <p>Dê o play e deixe a música tocando enquanto você olha o site.</p>
+      <audio controls preload="none" src="https://stream.zeno.fm/t2cd1v2quf9uv">Seu navegador não consegue tocar a rádio.</audio>
+    </div>
+  </section>
+
+  <section id="contato">
+    <h2>Onde me encontrar</h2>
+    <p>No IMVU, procure pela conta <strong>MalvadinhaBot</strong>.</p>
+  </section>
+
+  <footer>Feito com carinho por Marrenta 💚</footer>
+</main>
+
 </body>
 </html>
